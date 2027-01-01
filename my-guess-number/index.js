@@ -12,14 +12,17 @@ let number = document.querySelector('.number'),
 	again = document.querySelector('.again')
 const checkButton = document.querySelector('.check')
 let scoreBall = 20
-let highedScore
+const HIGH_SCORE_KEY = 'guess-my-number-high-score'
+const savedHighScore = Number(localStorage.getItem(HIGH_SCORE_KEY))
+let highScoreValue = Number.isFinite(savedHighScore) && savedHighScore > 0 ? savedHighScore : 0
+highScore.textContent = highScoreValue
 
 checkButton.addEventListener('click', () => {
 	if (input.value === '') {
 		input.style.borderColor = 'red'
-		setTimeout(()=>{
+		setTimeout(() => {
 			input.style.borderColor = ''
-		},1000)
+		}, 1000)
 
 	} else {
 
@@ -29,9 +32,6 @@ checkButton.addEventListener('click', () => {
 				scoreBall--
 				ball.textContent = scoreBall
 			} else {
-				if (Number(scoreBall) === 0) {
-					highedScore = '0'
-				}
 				scoreBall = 0
 				ball.textContent = scoreBall
 				message.textContent = 'Yutqizdingiz'
@@ -43,9 +43,6 @@ checkButton.addEventListener('click', () => {
 				scoreBall--
 				ball.textContent = scoreBall
 			} else {
-				if (Number(scoreBall) === 0) {
-					highedScore = '0'
-				}
 				scoreBall = 0
 				ball.textContent = scoreBall
 				message.textContent = 'Yutqizdingiz'
@@ -53,7 +50,11 @@ checkButton.addEventListener('click', () => {
 			}
 		} else if (secretNumber === Number(input.value)) {
 			message.textContent = "Siz g'alaba qozondingiz"
-			highedScore = scoreBall
+			if (scoreBall > highScoreValue) {
+				highScoreValue = scoreBall
+				highScore.textContent = highScoreValue
+				localStorage.setItem(HIGH_SCORE_KEY, String(highScoreValue))
+			}
 			document.querySelector('body').style.backgroundColor = "green"
 		}
 	}
@@ -64,9 +65,8 @@ again.addEventListener('click', () => {
 	generateRandom()
 	input.value = ''
 	scoreBall = 20
-	highScore.textContent = highedScore
+	highScore.textContent = highScoreValue
 	document.querySelector('body').style.backgroundColor = ''
 	ball.textContent = 20
 	message.textContent = 'Taxmin qiling...'
 })
-
